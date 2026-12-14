@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Briefing</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}
+p{color:#fff;font:24px sans-serif;padding:40px}</style>
+</head>
+<body>
+<script>
+// TV-Briefing ohne Google-Hinweis (Mike 14.12., docs/tv-briefing.md). Link: …/tv/#k=<TV_SCHLUESSEL>
+// Der Schlüssel steht nach «#»: bleibt im Fernseher, geht nie an diese Seite (GitHub). Keine Daten hier.
+// TV_ID: Bereitstellungs-ID der TV-Web-App; beim Hochladen ins Repository «startseiten» eintragen (nur dort).
+const TV_ID = 'AKfycbwKMxeJrxRRfqfpvtx0parxM9HstVNu9NXzn1ZlIdhpoLTp4UEghqCpvikBw2KVW53i';
+const k = (location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{24,64})(?:&|$)/) || [])[1] || '';
+if (!/^AKfy[A-Za-z0-9_-]{30,100}$/.test(TV_ID) || !k) {
+  document.body.insertAdjacentHTML('afterbegin', TV_ID.startsWith('AKfy') ? '<p>Link unvollständig.</p>' : '<p>Seite nicht eingerichtet (TV_ID fehlt).</p>');
+} else {
+  const f = document.createElement('iframe');
+  f.src = 'https://script.google.com/macros/s/' + TV_ID + '/exec?k=' + encodeURIComponent(k);
+  f.title = 'Briefing';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>

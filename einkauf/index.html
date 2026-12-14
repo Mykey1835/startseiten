@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Einkauf">
+<meta name="theme-color" content="#2E3338">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Einkauf</title>
+<style>
+html,body{margin:0;height:100%;background:#2E3338;overflow:hidden}
+body{display:flex;flex-direction:column}
+#oben{height:env(safe-area-inset-top);flex:none}
+iframe{flex:1;border:0;width:100%;background:#fff}
+#unten{height:env(safe-area-inset-bottom);flex:none;background:#fff}
+p{color:#fff;font:18px -apple-system,sans-serif;padding:40px 24px}
+</style>
+</head>
+<body>
+<div id="oben"></div>
+<div id="unten"></div>
+<script>
+// Einkauf-App ohne Google-Hinweis (Mike 14.12., docs/einkauf-app.md). Der Schlüssel steht nach «#» im Link:
+// er bleibt im Gerät und geht nie an diese Seite (GitHub). Keine Daten hier.
+const APP = 'https://script.google.com/macros/s/AKfycbzJvObwa6ElDfJ-Q8emq-Dv1YKD0wOZiK5O7IUgOJ-Xkn0HN1HlCJIol8Fy7oYsdVlx/exec';
+let k = (location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{24,64})(?:&|$)/) || [])[1] || '';
+try { if (k) localStorage.setItem('einkauf_k', k); else k = localStorage.getItem('einkauf_k') || ''; } catch (e) {}
+if (!/^[A-Za-z0-9_-]{24,64}$/.test(k)) {
+  document.body.insertAdjacentHTML('afterbegin', '<p>Link unvollständig. Bitte den persönlichen Link aus der Mail öffnen.</p>');
+} else {
+  const f = document.createElement('iframe');
+  f.src = APP + '?k=' + encodeURIComponent(k);
+  f.title = 'Einkauf';
+  document.body.insertBefore(f, document.getElementById('unten'));
+}
+</script>
+</body>
+</html>
