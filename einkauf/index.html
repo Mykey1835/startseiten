@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Einkauf">
 <meta name="theme-color" content="#2E3338">
 <meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Einkauf</title>
 <style>
-/* Statuszeile fest dunkel (kein milchiger Schleier unter iOS), unten weisser Abstand zum Home-Strich (Mike 14.12.) */
-html,body{margin:0;height:100%;background:#2E3338;overflow:hidden} /* iOS färbt die Statuszeile mit dieser Farbe */
-body:after{content:'';position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#fff}
-iframe{position:fixed;top:0;left:0;right:0;bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-bottom));border:0;background:#fff}
-p{color:#2E3338;font:18px -apple-system,sans-serif;padding:60px 24px}
+/* Statuszeile durchsichtig, die App zieht ihren dunklen Kopf darunter (sie kennt den Abstand selbst);
+   dunkler Seitenhintergrund, damit iOS oben nicht hell einfärbt; unten weisser Abstand zum Home-Strich.
+   Nichts liegt über dem iframe (sonst gehen die Knöpfe nicht). Mike 14.12. */
+html{background:#2E3338}
+body{margin:0;height:100vh;overflow:hidden;background:linear-gradient(#2E3338 50%,#fff 50%)}
+iframe{position:fixed;top:0;left:0;right:0;width:100%;height:calc(100% - env(safe-area-inset-bottom));border:0;background:#fff}
+p{color:#fff;font:18px -apple-system,sans-serif;padding:60px 24px}
 </style>
 </head>
 <body>
