@@ -13,7 +13,8 @@
 <title>Einkauf</title>
 <style>
 /* Statuszeile fest dunkel (kein milchiger Schleier unter iOS), unten weisser Abstand zum Home-Strich (Mike 14.12.) */
-html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+html,body{margin:0;height:100%;background:#2E3338;overflow:hidden} /* iOS färbt die Statuszeile mit dieser Farbe */
+body:after{content:'';position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom);background:#fff}
 iframe{position:fixed;top:0;left:0;right:0;bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-bottom));border:0;background:#fff}
 p{color:#2E3338;font:18px -apple-system,sans-serif;padding:60px 24px}
 </style>
