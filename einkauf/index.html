@@ -12,17 +12,13 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>Einkauf</title>
 <style>
-html,body{margin:0;height:100%;background:#2E3338;overflow:hidden}
-body{display:flex;flex-direction:column}
-#oben{height:env(safe-area-inset-top);flex:none}
-iframe{flex:1;border:0;width:100%;background:#fff}
-#unten{height:env(safe-area-inset-bottom);flex:none;background:#fff}
-p{color:#fff;font:18px -apple-system,sans-serif;padding:40px 24px}
+/* Ränder oben/unten (Safe-Area) macht die App selbst; hier nur bildschirmfüllend (Mike 14.12.) */
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+iframe{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:0;background:#fff}
+p{color:#2E3338;font:18px -apple-system,sans-serif;padding:60px 24px}
 </style>
 </head>
 <body>
-<div id="oben"></div>
-<div id="unten"></div>
 <script>
 // Einkauf-App ohne Google-Hinweis (Mike 14.12., docs/einkauf-app.md). Der Schlüssel steht nach «#» im Link:
 // er bleibt im Gerät und geht nie an diese Seite (GitHub). Keine Daten hier.
@@ -35,7 +31,7 @@ if (!/^[A-Za-z0-9_-]{24,64}$/.test(k)) {
   const f = document.createElement('iframe');
   f.src = APP + '?k=' + encodeURIComponent(k);
   f.title = 'Einkauf';
-  document.body.insertBefore(f, document.getElementById('unten'));
+  document.body.appendChild(f);
 }
 </script>
 </body>
